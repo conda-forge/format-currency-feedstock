@@ -1,7 +1,6 @@
 context:
-  version: 0.0.10
-  build_number: "0"
-  python_min: "3.10"
+  version: "0.1.0"
+  build_number: 0
 
 package:
   name: format-currency
@@ -9,7 +8,7 @@ package:
 
 source:
   - url: https://pypi.org/packages/source/f/format-currency/format_currency-${{ version }}.tar.gz
-    sha256: 15f01e5aaecf7c636815911cf0cbab0b117c8a6bd992d61a666f5e038cce32d9
+    sha256: abd6c2fe8a2e3d9f0b652ff291dfd4cf6141b75a7eb70717f05363d9cfb1aff8
 
 build:
   number: ${{ build_number }}
@@ -29,7 +28,9 @@ tests:
       imports:
         - format_currency
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
 
 about:
   summary: A no-frill currency formatting python library.
